@@ -1,6 +1,6 @@
 <script lang="ts">
-	import FamilyTree from '$lib/components/FamilyTree.svelte';
-	import { sampleFamilyTree } from '$lib/data/familyData';
+	import FamilyTree from '#lib/components/FamilyTree.svelte';
+	import { sampleFamilyTree } from '#lib/data/familyData.ts';
 </script>
 
 <svelte:head>

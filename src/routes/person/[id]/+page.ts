@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { findPersonById, getAllPersonIds } from '$lib/data/familyData';
+import { findPersonById, getAllPersonIds } from '#lib/data/familyData.ts';
 import type { PageLoad, EntryGenerator } from './$types';
 
 export const entries: EntryGenerator = () => {

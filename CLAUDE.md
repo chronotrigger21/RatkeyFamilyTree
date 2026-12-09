@@ -99,13 +99,13 @@ interface FamilyNode {
 ## Key Implementation Notes
 
 - **Tree visualization**: Uses D3's `tree()` layout with custom SVG rendering. Nodes are positioned by D3, then rendered as SVG groups with rect, circle, and text elements.
-- **Navigation**: Clicking a node calls `goto()` to navigate to `/person/[id]`. The base path is prepended for GitHub Pages compatibility.
+- **Navigation**: Clicking a node calls `goto(resolve("/person/[id]", { id }))`; `resolve()` from `$app/paths` adds the GitHub Pages base path.
 - **Prerendering**: All person detail pages are prerendered at build time. The `entries()` function in `+page.ts` generates the list of person IDs.
 - **Scrolling**: The tree view uses `overflow: hidden` to enable D3 pan/zoom. Detail pages allow normal scrolling.
 
 ## Key Configuration
 
-- `svelte.config.js` - Static adapter config, base path set to `/RatkeyFamilyTree` for GitHub Pages
+- `vite.config.ts` - SvelteKit 3 config (passed to the `sveltekit()` plugin; there is no `svelte.config.js`): static adapter, base path `/RatkeyFamilyTree` for GitHub Pages. `src/lib` is imported as `#lib/...` (package.json `imports`).
 - `.github/workflows/deploy.yml` - Auto-deployment workflow
 
 ## Future Considerations
