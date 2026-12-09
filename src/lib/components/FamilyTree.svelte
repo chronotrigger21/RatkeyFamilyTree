@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { base } from '$app/paths';
+	import { resolve } from '$app/paths';
 	import * as d3 from 'd3';
-	import type { FamilyNode } from '$lib/data/familyData';
+	import type { FamilyNode } from '#lib/data/familyData.ts';
 
 	export let data: FamilyNode;
 
@@ -97,7 +97,7 @@
 			.attr('transform', (d) => `translate(${d.x - nodeWidth / 2}, ${d.y - nodeHeight / 2})`)
 			.on('click', (event, d) => {
 				event.stopPropagation();
-				goto(`${base}/person/${d.data.person.id}`);
+				goto(resolve("/person/[id]", { id: d.data.person.id }));
 			});
 
 		// Node background rectangle
